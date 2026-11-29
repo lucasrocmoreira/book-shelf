@@ -65,6 +65,9 @@ repository only (https://github.com/settings/personal-access-tokens/new). It sta
 - **Rank and filter**: change "Rank by", tap Books / Comics / Manga, or open the filters. Tap any genre, theme, mood or series tag inside a title to filter by it.
 - **Pick for me**: picks at random from the top 5 of the current view.
 - **Without the app**: Issues > New issue > **Add or change a book**.
+- **Box sets and omnibuses**: open the collection and tap **Split into separate books**, then search and add each
+  book it contains. Each becomes its own entry with your status and interest and its own ratings, noting the
+  collection it came from; the collection entry is removed (Undo restores it).
 - **Wrong or empty Hardcover match**: in `config/shelf.json`, add `"hardcover": "https://hardcover.app/books/<slug>"`
   to that title's entry (the book page address, its slug, or its id). The next update uses that book.
 

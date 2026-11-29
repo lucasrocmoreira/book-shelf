@@ -380,7 +380,7 @@ function mergeItems(){
     const base = built ? {...built} : {key, kind:e.kind||"book", title:e.title||key, authors:e.author?[e.author]:[], year:e.year, cover:e.cover||null, matched:false, pending:true, scores:{}, links:{}};
     base.reading = ["unread","reading","read"].includes(e.status) ? e.status : "unread";
     base.read_on = e.read_on||null; base.interest = e.interest||0; base.rating = e.rating||0; base.owned = e.owned||""; base.added = e.added||base.added;
-    base.progress = e.progress||0; base.total = e.total ?? null; base.unit = e.unit || null; if(e.isbn) base.isbn = e.isbn;
+    base.progress = e.progress||0; base.total = e.total ?? null; base.unit = e.unit || null; if(e.isbn) base.isbn = e.isbn; base.from = e.from || null;
     ITEMS.push(tidy(base));
   }
 }
@@ -715,6 +715,7 @@ function detail(s){
     s.magazine.length ? `Serialized in ${s.magazine.map(esc).join(", ")}` : "",
     s.original_title || s.native_title ? `Also known as ${[s.original_title, s.native_title].filter(Boolean).map(esc).join(" / ")}` : "",
     s.owned ? `You own: ${esc(s.owned)}` : "",
+    s.from ? `Part of your ${esc(s.from)}` : "",
     s.read_on && s.reading==="read" ? `Read ${new Date(s.read_on+"T12:00").toLocaleDateString([], {month:"short",year:"numeric"})}` : "",
   ].filter(Boolean).map(t=>`<div>${t}</div>`).join("");
   const seg = ["unread","reading","read"].map(st=>`<button type="button" data-act="status" data-v="${st}" aria-pressed="${s.reading===st}" class="${s.reading===st?"on":""}">${STATUS_LABEL[st]}</button>`).join("");
@@ -728,6 +729,7 @@ function detail(s){
       <span class="seg">${seg}</span>
       ${s.reading==="read" ? starset(s,"rating",5,"Yours","mine") : starset(s,"interest",3,"Interest")}
       <button type="button" data-act="owned">${s.owned?"Edit what you own":"What you own"}</button>
+      ${s.kind!=="manga" && !s.pending ? `<button type="button" data-act="split">Split into separate books</button>` : ""}
       <button type="button" data-act="remove" class="danger">Remove</button>
     </div>
     ${s.reading==="read" ? `<div class="actions">${starset(s,"interest",3,"Interest")}</div>` : ""}
@@ -1120,6 +1122,68 @@ async function addPicked(p, btn){
   if(ok){ btn.textContent = "On shelf"; btn.classList.remove("primary"); }
   else { btn.disabled = false; btn.textContent = "Add"; }
 }
+/* ---------------- Split a box set or omnibus into its books ---------------- */
+// Each book becomes its own entry with your status and interest, remembers which collection it came from,
+// and gets its own ratings. The collection entry is removed. Undo puts everything back.
+function openSplit(s){
+  const parts = [];
+  const draw = ()=>{
+    $("splitList").innerHTML = parts.length ? parts.map((p,i)=>`<div class="result">
+        ${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:`<img alt="">`}
+        <div><div class="rt">${esc(p.title)}${p.year?` <span class="na">(${esc(p.year)})</span>`:""}</div><div class="rs">${esc(p.sub||"")}</div></div>
+        <button type="button" class="iconbtn" data-drop="${i}" aria-label="Remove">✕</button></div>`).join("")
+      : `<p>Nothing yet. Search for each book in the collection and tap Add.</p>`;
+    $("splitGo").disabled = !parts.length;
+    $("splitGo").textContent = parts.length ? `Split into ${plural(parts.length,"book")}` : "Split";
+  };
+  sheet(`<h2>Split ${esc(s.title)}</h2>
+    <p>Add each book it contains. They keep your status and interest, note which collection they came from, and get their own ratings. The collection itself is removed.</p>
+    <label>Search a book in the collection<input id="splitQ" type="search" autocomplete="off" placeholder="The Fellowship of the Ring" autofocus></label>
+    <div class="results" id="splitResults"></div>
+    <h3>Books in this collection</h3>
+    <div class="results" id="splitList"></div>
+    <div class="btns"><button value="cancel" class="iconbtn">Cancel</button><button type="button" class="iconbtn primary" id="splitGo" disabled>Split</button></div>`);
+  let t = null, seq = 0;
+  $("splitQ").oninput = e=>{ clearTimeout(t); const q=e.target.value.trim(); t=setTimeout(async ()=>{
+    const box = $("splitResults"); if(q.length<2){ box.innerHTML=""; return; }
+    const my = ++seq; box.innerHTML = `<p>Searching…</p>`;
+    try{
+      const hits = await searchOpenLibrary(q); if(my!==seq) return;
+      box.innerHTML = hits.length ? hits.slice(0,6).map((h,i)=>`<div class="result">
+          ${h.thumb?`<img src="${esc(h.thumb)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:`<img alt="">`}
+          <div><div class="rt">${esc(h.title)}${h.year?` <span class="na">(${esc(h.year)})</span>`:""}</div><div class="rs">${esc(h.sub)}</div></div>
+          <button type="button" class="iconbtn primary" data-take="${i}">Add</button></div>`).join("") : `<p>Nothing found for “${esc(q)}”.</p>`;
+      box._hits = hits;
+    }catch(err){ if(my===seq) box.innerHTML = `<p>${esc(err.message||"Search failed")}</p>`; }
+  }, 350); };
+  $("splitResults").onclick = e=>{
+    const b = e.target.closest("[data-take]"); if(!b) return;
+    const h = $("splitResults")._hits[+b.dataset.take];
+    if(!parts.some(p=>p.ref.ol===h.ref.ol)) parts.push(h);
+    $("splitQ").value = ""; $("splitResults").innerHTML = ""; $("splitQ").focus(); draw();
+  };
+  $("splitList").onclick = e=>{ const b=e.target.closest("[data-drop]"); if(b){ parts.splice(+b.dataset.drop,1); draw(); } };
+  $("splitGo").onclick = ()=>{
+    const orig = {...(SH.items[s.key]||{})}, made = [], skipped = [];
+    closeSheet();
+    act(d=>{
+      const e = d.items[s.key] || orig;
+      made.length = 0; skipped.length = 0;
+      for(const p of parts){
+        const key = `ol:${p.ref.ol}`;
+        if(d.items[key]){ skipped.push(p.title); continue; }
+        d.items[key] = {kind:e.kind||"book", ol:p.ref.ol, title:p.title, ...(p.author?{author:p.author}:{}), ...(p.year?{year:p.year}:{}),
+          ...(p.cover?{cover:p.cover}:{}), added:today(), status:e.status||"unread", ...(e.read_on?{read_on:e.read_on}:{}),
+          interest:e.interest||0, rating:e.status==="read" ? (e.rating||0) : 0, ...(e.owned?{owned:e.owned}:{}), from:e.title};
+        made.push(key);
+      }
+      delete d.items[s.key];
+    }, `Split: ${s.title}`, `Split into ${plural(parts.length - skipped.length, "book")}${skipped.length?`; already on your shelf: ${skipped.join(", ")}`:""}. Ratings in about 5 minutes.`, true,
+    ()=>act(d=>{ for(const k of made) delete d.items[k]; d.items[s.key] = orig; }, `Undo split: ${s.title}`, "Collection restored", true));
+  };
+  draw();
+}
+
 function editOwned(s){
   sheet(`<h2>What you own</h2>
     <p>Anything that helps you remember: volumes (1-12), an edition, a language, a box set.</p>
@@ -1214,6 +1278,7 @@ function setup(){
       if(v==="status" && a.dataset.v!==s.reading) setStatus(s, a.dataset.v);
       if(v==="interest"||v==="rating") setStars(s, v, +a.dataset.n);
       if(v==="owned") editOwned(s);
+      if(v==="split") openSplit(s);
       if(v==="prog") setProgress(s, {progress:(s.progress||0) + (+a.dataset.d)});
       if(v==="remove") confirmRemove(s);
       if(v==="full"){ state.full.has(s.key)?state.full.delete(s.key):state.full.add(s.key); render(); }

@@ -127,7 +127,8 @@ def _keep(old, prefix_keys):
     return {k: v for k, v in old.items() if any(k.startswith(p) for p in prefix_keys)}
 
 
-def refresh_scores(refs, shelf_titles, details, sc, hc, status, hc_pins=None, shelf_isbns=None, shelf_kinds=None):
+def refresh_scores(refs, shelf_titles, details, sc, hc, status, hc_pins=None, shelf_isbns=None, shelf_kinds=None, shelf_authors=None):
+    shelf_authors = shelf_authors or {}
     shelf_kinds = shelf_kinds or {}
     shelf_isbns = shelf_isbns or {}
     hc_pins = hc_pins or {}
@@ -158,8 +159,11 @@ def refresh_scores(refs, shelf_titles, details, sc, hc, status, hc_pins=None, sh
         entry = {"checked": now_iso(), "v": [SCORES_VERSION, goodreads.PARSER_VERSION]}
         # Your own title wins when it says more (e.g. "Saga: Volume Two" where Open Library just says "Saga").
         mine = shelf_titles.get(ref) or ""
-        title = mine if titles.volume(mine) is not None or not rec.get("title") else rec["title"]
-        author = next((a for a in rec.get("authors") or [] if not a.startswith("[")), None)
+        # Your title wins when it says more: it names a volume ("Saga: Volume Two" where Open Library says
+        # "Saga"), or the database record is a stray one with no author (often a store-exclusive edition).
+        no_author = not [a for a in rec.get("authors") or [] if not a.startswith("[")]
+        title = mine if mine and (titles.volume(mine) is not None or no_author) or not rec.get("title") else rec["title"]
+        author = next((a for a in rec.get("authors") or [] if not a.startswith("[")), None) or shelf_authors.get(ref)
         isbns = list(dict.fromkeys(shelf_isbns.get(ref, []) + (rec.get("isbns") or [])))  # your scanned edition first
         try:
             if ref.startswith("al:"):
@@ -333,8 +337,8 @@ def assemble(sh, refs, details, sc):
             hc_pages = c.get("pages")
             item.update({
                 # Keep your title when it names the volume and the database's doesn't ("Saga: Volume Two" vs "Saga").
-                "title": e.get("title") if titles.volume(e.get("title")) is not None and titles.volume(rec.get("title")) is None
-                         else (rec.get("title") or e.get("title")),
+                "title": e.get("title") if (titles.volume(e.get("title")) is not None and titles.volume(rec.get("title")) is None)
+                         or (e.get("title") and not rec.get("authors")) else (rec.get("title") or e.get("title")),
                 "subtitle": rec.get("subtitle"),
                 "subtype": "Comics" if kind == "comic" else "Book",
                 "authors": rec.get("authors") or ([e["author"]] if e.get("author") else []), "artists": [],
@@ -407,7 +411,8 @@ def main():
         if k in refs and e.get("isbn"):
             shelf_isbns.setdefault(refs[k], []).append(str(e["isbn"]))
     shelf_kinds = {refs[k]: shelf.kind_of(e) for k, e in sh["items"].items() if k in refs}
-    refresh_scores(refs, shelf_titles, details, sc, hc, status, hc_pins, shelf_isbns, shelf_kinds)
+    shelf_authors = {refs[k]: e["author"] for k, e in sh["items"].items() if k in refs and e.get("author")}
+    refresh_scores(refs, shelf_titles, details, sc, hc, status, hc_pins, shelf_isbns, shelf_kinds, shelf_authors)
     items = assemble(sh, refs, details, sc)
 
     live = set(refs.values())
