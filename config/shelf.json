@@ -540,18 +540,6 @@
    "title": "Strange Houses",
    "year": 2025
   },
-  "ol:OL42554726W": {
-   "added": "2026-11-29",
-   "author": "J.R.R. Tolkien",
-   "interest": 0,
-   "isbn": "9780063451964",
-   "kind": "book",
-   "ol": "OL42554726W",
-   "rating": 0,
-   "status": "unread",
-   "title": "Hobbit and the Lord of the Rings Illustrated by Alan Lee Box Set",
-   "year": 2025
-  },
   "ol:OL43485765W": {
    "added": "2026-10-14",
    "author": "Uketsu",
@@ -699,6 +687,45 @@
    "rating": 0,
    "status": "unread",
    "title": "Animosity Vol 3"
+  },
+  "ol:OL27513W": {
+   "kind": "book",
+   "ol": "OL27513W",
+   "title": "The Fellowship of the Ring",
+   "author": "J.R.R. Tolkien",
+   "year": 1954,
+   "cover": "https://covers.openlibrary.org/b/id/14627060-L.jpg",
+   "added": "2026-11-29",
+   "status": "unread",
+   "interest": 0,
+   "rating": 0,
+   "from": "Hobbit and the Lord of the Rings Illustrated by Alan Lee Box Set"
+  },
+  "ol:OL27479W": {
+   "kind": "book",
+   "ol": "OL27479W",
+   "title": "The Two Towers",
+   "author": "J.R.R. Tolkien",
+   "year": 1954,
+   "cover": "https://covers.openlibrary.org/b/id/14627564-L.jpg",
+   "added": "2026-11-29",
+   "status": "unread",
+   "interest": 0,
+   "rating": 0,
+   "from": "Hobbit and the Lord of the Rings Illustrated by Alan Lee Box Set"
+  },
+  "ol:OL27455W": {
+   "kind": "book",
+   "ol": "OL27455W",
+   "title": "The Return of the King",
+   "author": "J.R.R. Tolkien",
+   "year": 1950,
+   "cover": "https://covers.openlibrary.org/b/id/14627062-L.jpg",
+   "added": "2026-11-29",
+   "status": "unread",
+   "interest": 0,
+   "rating": 0,
+   "from": "Hobbit and the Lord of the Rings Illustrated by Alan Lee Box Set"
   }
  }
 }
