@@ -145,7 +145,10 @@ def refresh_scores(refs, shelf_titles, details, sc, hc, status, hc_pins=None, sh
         stale_version = c.get("v") != [SCORES_VERSION, goodreads.PARSER_VERSION]
         hc_new = bool(hc) and not ref.startswith("al:") and not c.get("hc_tried")  # token added after the first runs
         pin_changed = bool(hc) and hc_pins.get(ref) and str(hc_pins.get(ref)) != str(c.get("hc_pin"))
-        if stale_version or days_since(c.get("checked")) >= due or hc_new or c.get("retry") or pin_changed:
+        # A Goodreads page found by searching that the current title rules reject: look again now.
+        bad_guess = c.get("gr_guessed") and c.get("gr_title") and not any(
+            titles.same_work(t, c["gr_title"], 0.8) for t in (rec.get("title"), shelf_titles.get(ref)) if t)
+        if stale_version or days_since(c.get("checked")) >= due or hc_new or c.get("retry") or pin_changed or bad_guess:
             todo.append((days_since(c.get("checked")), ref))
     todo.sort(key=lambda x: -x[0])
     todo = [r for _, r in todo[:MAX_LOOKUPS]]
@@ -185,7 +188,9 @@ def refresh_scores(refs, shelf_titles, details, sc, hc, status, hc_pins=None, sh
                 if g:
                     entry.update(g)
                     gr_hits += 1
-                elif old.get("gr_rating") is not None:  # a blocked request shouldn't erase a known score
+                elif old.get("gr_rating") is not None and not old.get("gr_guessed"):
+                    # A blocked request shouldn't erase a known score; a searched-for match that no longer
+                    # passes the title check is dropped instead of kept.
                     entry.update(_keep(old, ("gr_",)))
                 if hc:
                     entry["hc_tried"] = True
