@@ -15,7 +15,7 @@ from .util import CACHE_DIR, SITE_DIR, days_since, load_json, log, norm, now_iso
 MAX_LOOKUPS = int(os.environ.get("MAX_LOOKUPS", "150"))
 UNMATCHED_RETRY_DAYS = 3
 PAGES_PER_VOLUME = 190  # a typical tankōbon; used only to compare series length with books
-SCORES_VERSION = 4
+SCORES_VERSION = 5
 
 # Shelf names that only repeat the kind or say nothing about the book.
 GENRE_JUNK = {

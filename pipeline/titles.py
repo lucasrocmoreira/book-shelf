@@ -72,10 +72,28 @@ def base_title(title):
     return t.strip(" ,.;")
 
 
+def _canon(t):
+    """Title for comparing: Goodreads series tag dropped, "Volume Two" / "Vol. 2" / "v2" all made "vol 2"."""
+    t = GR_SERIES.sub("", t or "").lower()
+    t = re.sub(r"\b(volume|vol|v|book|tomo|livro)\b\.?\s*", "vol ", t)
+    t = re.sub(r"\b(" + "|".join(sorted(WORDS, key=len, reverse=True)) + r")\b", lambda m: str(WORDS[m.group(1)]), t)
+    return t
+
+
+def _has_subtitle(t):
+    """True for "H. P. Lovecraft: Tales of Horror" (the part after the colon is the title itself), false for
+    "Saga: Volume Two" or "Black Science, Vol. 1: How to Fall Forever", whose first part names the series."""
+    plain = GR_SERIES.sub("", t or "").strip()
+    core = series_name(plain) or plain
+    return similarity(base_title(plain), core) < 1.0
+
+
 def same_work(wanted, found, threshold=0.86, strict=False):
     """Does a search result `found` look like the title we want? Volume numbers must agree when the wanted
     title has one, and a result whose title says it's a later volume never matches an unnumbered title.
-    A Goodreads series tag such as "(Harry Potter, #2)" counts only when the wanted title has a volume."""
+    A bare title may match a longer one ("The Hobbit" ~ "The Hobbit, or There and Back Again"), but when the
+    wanted title has its own subtitle the whole thing has to match closely, so "H. P. Lovecraft: Tales of
+    Horror" is not "H. P. Lovecraft: Great Tales of Horror"."""
     found_plain = GR_SERIES.sub("", found or "").strip()
     vw, vf_title = volume(wanted), volume(found_plain)
     vf = vf_title if vf_title is not None else volume(found)
@@ -85,5 +103,8 @@ def same_work(wanted, found, threshold=0.86, strict=False):
         return 0.0  # asked for a numbered volume; an unnumbered result could be any of them
     if vw is None and vf_title not in (None, 1):
         return 0.0
-    score = max(similarity(wanted, found), similarity(wanted, found_plain), similarity(base_title(wanted), base_title(found)))
+    full = max(similarity(wanted, found), similarity(wanted, found_plain), similarity(_canon(wanted), _canon(found)))
+    if _has_subtitle(wanted):
+        return full if full >= max(threshold, 0.95) else 0.0
+    score = max(full, similarity(base_title(wanted), base_title(found)))
     return score if score >= threshold else 0.0
