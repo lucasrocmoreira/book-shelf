@@ -1751,6 +1751,138 @@
    2
   ]
  },
+ "ol:OL27455W": {
+  "checked": "2026-11-29T21:00:26+00:00",
+  "content_warnings": [
+   "Racism",
+   "Violence",
+   "War",
+   "Death",
+   "Death of parent",
+   "misogyny"
+  ],
+  "cover": "https://assets.hardcover.app/edition/10474552/44475d80-8c89-492e-bf73-6d1a17254249.jpg",
+  "description": "As the shadow of Mordor grows across the land, the Companions of the Ring have become involved in separate adventures. Aragorn, revealed as the hidden heir of the ancient Kings of the West, has joined with the Riders of Rohan against the forces of Isengard and takes part in the desperate battle of the Hornburg. Merry and Pippin, captured by Orcs, escape into Fangorn Forest and there encounter the Ents.\n\nGandalf has miraculously returned and defeated the evil wizard, Saruman. Sam has left his master for dead after a battle with the giant spider, Shelob; but Frodo is still alive—now in the foul hands of the Orcs.\n\nMeanwhile, the armies of the Dark Lord are massing as the One Ring draws ever nearer to the Cracks of Doom.",
+  "genres": [
+   "Fantasy"
+  ],
+  "gr_genres": [
+   "Fantasy",
+   "Fiction",
+   "Classics",
+   "Adventure",
+   "Audiobook",
+   "High Fantasy",
+   "Epic Fantasy",
+   "Science Fiction Fantasy"
+  ],
+  "gr_guessed": false,
+  "gr_id": "18956438",
+  "gr_rating": 4.59,
+  "gr_series": null,
+  "gr_series_pos": null,
+  "gr_title": "王者再臨",
+  "gr_votes": 1102309,
+  "hc_id": 374541,
+  "hc_rating": 4.6,
+  "hc_readers": 5697,
+  "hc_series_id": 1130,
+  "hc_slug": "the-return-of-the-king",
+  "hc_tried": true,
+  "hc_votes": 2268,
+  "moods": [
+   "Adventurous",
+   "emotional",
+   "hopeful",
+   "dark",
+   "inspiring",
+   "tense"
+  ],
+  "pages": 323,
+  "series": "The Lord of the Rings",
+  "tags": [
+   "Loveable Characters",
+   "Strong Character Development",
+   "A mix driven",
+   "Diverse Characters",
+   "Not Diverse Characters",
+   "Plot driven",
+   "Weak Character Development",
+   "fantasy",
+   "fiction",
+   "Character driven"
+  ],
+  "v": [
+   5,
+   2
+  ]
+ },
+ "ol:OL27479W": {
+  "checked": "2026-11-29T21:00:23+00:00",
+  "content_warnings": [
+   "Violence",
+   "Injury/Injury detail",
+   "War",
+   "Fire/Fire injury",
+   "animal death",
+   "Racism"
+  ],
+  "cover": "https://assets.hardcover.app/edition/25616931/cd5d5770785ed7174f4649b06ff4feb6cbdb800e.jpeg",
+  "description": "Frodo and his Companions of the Ring have been beset by danger during their quest to prevent the Ruling Ring from falling into the hands of the Dark Lord by destroying it in the Cracks of Doom. They lost the wizard Gandalf in the Mines of Moria. And Boromir, seduced by the power of the Ring, tried to seize it by force. While Frodo and Sam made their escape, the rest of the company was attacked by Orcs.\n\nNow they continue their journey alone down the great River Anduin—alone, that is, save for the mysterious creeping figure that follows wherever they go.",
+  "genres": [
+   "Fantasy"
+  ],
+  "gr_genres": [
+   "Fantasy",
+   "Fiction",
+   "Classics",
+   "Adventure",
+   "Audiobook",
+   "High Fantasy",
+   "Epic Fantasy",
+   "Science Fiction Fantasy"
+  ],
+  "gr_guessed": false,
+  "gr_id": "77684",
+  "gr_rating": 4.51,
+  "gr_series": null,
+  "gr_series_pos": null,
+  "gr_title": "The Two Towers",
+  "gr_votes": 1195681,
+  "hc_id": 379631,
+  "hc_rating": 4.47,
+  "hc_readers": 7741,
+  "hc_series_id": 1130,
+  "hc_slug": "the-two-towers",
+  "hc_tried": true,
+  "hc_votes": 3794,
+  "moods": [
+   "Adventurous",
+   "tense",
+   "hopeful",
+   "emotional",
+   "dark",
+   "inspiring"
+  ],
+  "pages": 323,
+  "series": "The Lord of the Rings",
+  "tags": [
+   "Loveable Characters",
+   "Strong Character Development",
+   "A mix driven",
+   "Diverse Characters",
+   "Not Diverse Characters",
+   "Plot driven",
+   "Weak Character Development",
+   "fantasy",
+   "Character driven",
+   "classics"
+  ],
+  "v": [
+   5,
+   2
+  ]
+ },
  "ol:OL27482W": {
   "checked": "2026-11-29T20:11:27+00:00",
   "content_warnings": [
@@ -1818,6 +1950,79 @@
    "fantasy",
    "Unloveable Characters",
    "classics"
+  ],
+  "v": [
+   5,
+   2
+  ]
+ },
+ "ol:OL27513W": {
+  "checked": "2026-11-29T21:00:19+00:00",
+  "content_warnings": [
+   "Violence",
+   "War",
+   "Injury/Injury detail",
+   "Death",
+   "Alcohol",
+   "Grief"
+  ],
+  "cover": "https://assets.hardcover.app/edition/29029601/6d64b05efec0ccb215640b38d8c6bc4c712da0f5.jpeg",
+  "description": "In ancient times the Rings of Power were crafted by the Elven-smiths, and Sauron, the Dark Lord, forged the One Ring, filling it with his own power so that he could rule all others. But the One Ring was taken from him, and though he sought it throughout Middle-earth, it remained lost to him. After many ages it fell into the hands of Bilbo Baggins, as told in The Hobbit.\n\nIn a sleepy village in the Shire, young Frodo Baggins finds himself faced with an immense task, as his elderly cousin Bilbo entrusts the Ring to his care. Frodo must leave his home and make a perilous journey across Middle-earth to the Cracks of Doom, there to destroy the Ring and foil the Dark Lord in his evil purpose.",
+  "genres": [
+   "Fantasy",
+   "Classics",
+   "Science Fiction & Fantasy",
+   "Literature & Fiction",
+   "Adventure",
+   "Epic",
+   "Science Fiction",
+   "Young Adult"
+  ],
+  "gr_genres": [
+   "Fantasy",
+   "Classics",
+   "Fiction",
+   "Novels",
+   "Audiobook",
+   "Adventure",
+   "Science Fiction Fantasy",
+   "High Fantasy"
+  ],
+  "gr_guessed": false,
+  "gr_id": "60448997",
+  "gr_rating": 4.44,
+  "gr_series": null,
+  "gr_series_pos": null,
+  "gr_title": "新版 指輪物語〈2〉/旅の仲間〈下〉",
+  "gr_votes": 1926,
+  "hc_id": 139773,
+  "hc_rating": 4.42,
+  "hc_readers": 11404,
+  "hc_series_id": 1130,
+  "hc_slug": "the-fellowship-of-the-ring",
+  "hc_tried": true,
+  "hc_votes": 5996,
+  "moods": [
+   "Adventurous",
+   "hopeful",
+   "emotional",
+   "tense",
+   "inspiring",
+   "mysterious"
+  ],
+  "pages": 407,
+  "series": "The Lord of the Rings",
+  "tags": [
+   "Loveable Characters",
+   "Strong Character Development",
+   "Diverse Characters",
+   "A mix driven",
+   "Plot driven",
+   "Not Diverse Characters",
+   "Weak Character Development",
+   "fantasy",
+   "classics",
+   "audiobook"
   ],
   "v": [
    5,
@@ -2428,45 +2633,6 @@
    "mystery",
    "Horror"
   ],
-  "v": [
-   5,
-   2
-  ]
- },
- "ol:OL42554726W": {
-  "checked": "2026-11-29T20:14:00+00:00",
-  "content_warnings": [],
-  "cover": "https://assets.hardcover.app/external_data/4238077/de9a2c7425ce19a7bc8467b1e4905cafe87878b3.jpeg",
-  "description": null,
-  "genres": [],
-  "gr_genres": [
-   "Fantasy",
-   "Fiction",
-   "Classics",
-   "Adventure",
-   "Science Fiction Fantasy",
-   "Epic Fantasy",
-   "High Fantasy",
-   "Young Adult"
-  ],
-  "gr_guessed": false,
-  "gr_id": "223614829-the-hobbit-the-lord-of-the-rings-illustrated-by-alan-lee-box-set",
-  "gr_rating": 4.62,
-  "gr_series": null,
-  "gr_series_pos": null,
-  "gr_title": "The Hobbit & The Lord of the Rings Illustrated by Alan Lee Box Set: Illustrated by Alan Lee",
-  "gr_votes": 148268,
-  "hc_id": 2937142,
-  "hc_rating": null,
-  "hc_readers": 1,
-  "hc_series_id": null,
-  "hc_slug": "the-hobbit-and-the-lord-of-the-rings-illustrated-by-alan-lee-box-set",
-  "hc_tried": true,
-  "hc_votes": 0,
-  "moods": [],
-  "pages": 1,
-  "series": null,
-  "tags": [],
   "v": [
    5,
    2
