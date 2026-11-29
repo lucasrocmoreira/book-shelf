@@ -2426,7 +2426,7 @@
   ]
  },
  "ol:OL42554726W": {
-  "checked": "2026-11-29T19:38:34+00:00",
+  "checked": "2026-11-29T19:39:20+00:00",
   "content_warnings": [],
   "cover": "https://assets.hardcover.app/external_data/4238077/de9a2c7425ce19a7bc8467b1e4905cafe87878b3.jpeg",
   "description": null,
@@ -2985,6 +2985,72 @@
    "Loveable Characters",
    "Plot driven",
    "classics"
+  ],
+  "v": [
+   4,
+   2
+  ]
+ },
+ "ol:OL81632W": {
+  "checked": "2026-11-29T19:39:16+00:00",
+  "content_warnings": [
+   "Homophobia",
+   "child death",
+   "Child abuse",
+   "Blood",
+   "sexism",
+   "Alcoholism"
+  ],
+  "cover": "https://assets.hardcover.app/edition/6460652/156d04facc3e767256e086ca3cf53e52c0c669a5.jpeg",
+  "description": "'Salem's Lot is a small New England town with the usual quota of gossips, drinkers, weirdos and respectable folk. Of course there are tales of strange happenings - but not more than in any other town its size.\n\nBen Mears, a moderately successful writer, returns to the Lot to write a novel based on his early years, and to exorcise the terrors that have haunted him since childhood. The event he witnessed in the house now rented by a new resident. A newcomer with a strange allure. A man who causes Ben some unease as things start to happen: a child disappears, a dog is brutally killed - nothing unusual, except the list starts to grow.\n\nSoon surprise will turn to bewilderment, bewilderment to confusion and finally to terror...",
+  "genres": [
+   "Horror"
+  ],
+  "gr_genres": [
+   "Horror",
+   "Fiction",
+   "Vampires",
+   "Fantasy",
+   "Thriller",
+   "Paranormal",
+   "Audiobook",
+   "Supernatural"
+  ],
+  "gr_guessed": false,
+  "gr_id": "1810188",
+  "gr_rating": 4.1,
+  "gr_series": null,
+  "gr_series_pos": null,
+  "gr_title": "Salem",
+  "gr_votes": 697135,
+  "hc_id": 384057,
+  "hc_rating": 3.92,
+  "hc_readers": 3204,
+  "hc_series_id": null,
+  "hc_slug": "salems-lot",
+  "hc_tried": true,
+  "hc_votes": 1532,
+  "moods": [
+   "dark",
+   "tense",
+   "mysterious",
+   "sad",
+   "Adventurous",
+   "emotional"
+  ],
+  "pages": 768,
+  "series": null,
+  "tags": [
+   "Not Diverse Characters",
+   "Weak Character Development",
+   "Unloveable Characters",
+   "Plot driven",
+   "Strong Character Development",
+   "A mix driven",
+   "Loveable Characters",
+   "Diverse Characters",
+   "Character driven",
+   "Horror"
   ],
   "v": [
    4,
