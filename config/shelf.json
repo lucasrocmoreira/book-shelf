@@ -673,6 +673,18 @@
    "rating": 0,
    "ol": "OL35404694W",
    "isbn": "9781435171206"
+  },
+  "ol:OL42554726W": {
+   "kind": "book",
+   "title": "Hobbit and the Lord of the Rings Illustrated by Alan Lee Box Set",
+   "added": "2026-11-29",
+   "status": "unread",
+   "interest": 0,
+   "rating": 0,
+   "ol": "OL42554726W",
+   "author": "J.R.R. Tolkien",
+   "year": 2025,
+   "isbn": "9780063451964"
   }
  }
 }
