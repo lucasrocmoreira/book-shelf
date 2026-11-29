@@ -2425,6 +2425,45 @@
    2
   ]
  },
+ "ol:OL42554726W": {
+  "checked": "2026-11-29T19:38:34+00:00",
+  "content_warnings": [],
+  "cover": "https://assets.hardcover.app/external_data/4238077/de9a2c7425ce19a7bc8467b1e4905cafe87878b3.jpeg",
+  "description": null,
+  "genres": [],
+  "gr_genres": [
+   "Fantasy",
+   "Fiction",
+   "Classics",
+   "Adventure",
+   "Science Fiction Fantasy",
+   "Epic Fantasy",
+   "High Fantasy",
+   "Young Adult"
+  ],
+  "gr_guessed": false,
+  "gr_id": "223614829-the-hobbit-the-lord-of-the-rings-illustrated-by-alan-lee-box-set",
+  "gr_rating": 4.62,
+  "gr_series": null,
+  "gr_series_pos": null,
+  "gr_title": "The Hobbit & The Lord of the Rings Illustrated by Alan Lee Box Set: Illustrated by Alan Lee",
+  "gr_votes": 148268,
+  "hc_id": 2937142,
+  "hc_rating": null,
+  "hc_readers": 1,
+  "hc_series_id": null,
+  "hc_slug": "the-hobbit-and-the-lord-of-the-rings-illustrated-by-alan-lee-box-set",
+  "hc_tried": true,
+  "hc_votes": 0,
+  "moods": [],
+  "pages": 1,
+  "series": null,
+  "tags": [],
+  "v": [
+   4,
+   2
+  ]
+ },
  "ol:OL43485765W": {
   "checked": "2026-11-13T19:41:34+00:00",
   "content_warnings": [
