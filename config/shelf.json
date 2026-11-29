@@ -685,6 +685,19 @@
    "author": "J.R.R. Tolkien",
    "year": 2025,
    "isbn": "9780063451964"
+  },
+  "ol:OL81632W": {
+   "kind": "book",
+   "title": "'Salem’s Lot",
+   "added": "2026-11-29",
+   "status": "unread",
+   "interest": 0,
+   "rating": 0,
+   "ol": "OL81632W",
+   "author": "Stephen King",
+   "year": 1959,
+   "cover": "https://covers.openlibrary.org/b/id/14654118-L.jpg",
+   "isbn": "9780385007511"
   }
  }
 }
